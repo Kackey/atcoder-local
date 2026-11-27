@@ -1,4 +1,4 @@
-# atcoder_local 全体仕様
+# atcoder-local 全体仕様
 
 ## 目的
 - AtCoderの問題をローカルのVSCodeで解き、問題単位でテストを実行する
@@ -7,7 +7,7 @@
 - インストール不要（Python 3.9 以上・標準ライブラリのみ）
 
 ## paiza-local との違い
-| 項目 | paiza-local | atcoder_local |
+| 項目 | paiza-local | atcoder-local |
 | --- | --- | --- |
 | 取り込み単位 | 1問 | 1問、またはコンテスト全問（印刷用ページ） |
 | フォルダ構成 | `problems/C174_文字列の比較/` | `problems/abc300/a/` |
@@ -29,7 +29,7 @@
 
 ## ディレクトリ構成
 ```
-atcoder_local/
+atcoder-local/
 ├── CLAUDE.md            Claudeへの入口
 ├── README.md            公開用の説明（日本語）
 ├── LICENSE              MIT

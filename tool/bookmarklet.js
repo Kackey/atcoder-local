@@ -1,4 +1,4 @@
-/* atcoder_local ブックマークレット
+/* atcoder-local ブックマークレット
  * 開いている問題ページ（1問のページ、または印刷用ページ）から問題名・制限時間・入出力例を抜き出し、
  * JSONでクリップボードにコピーする。サーバーへの送信は一切しない。atctool bookmarklet で javascript: 形式に変換して使う。
  */
@@ -42,13 +42,13 @@
     if (samples.length > 0) { tasks.push({ title: title, time_limit: limit, samples: samples }); }
   }
   if (tasks.length === 0) {
-    alert('atcoder_local: 入出力例が見つかりませんでした。問題ページか印刷用ページで実行してください。');
+    alert('atcoder-local: 入出力例が見つかりませんでした。問題ページか印刷用ページで実行してください。');
     return;
   }
   var json = JSON.stringify({ source: 'atcoder-local', url: location.href, contest: contest, tasks: tasks });
   var names = tasks.map(function (t) { return t.title.split(' - ')[0]; }).join(', ');
   var done = function () {
-    alert('atcoder_local: ' + contest + ' の ' + tasks.length + ' 問（' + names + '）をコピーしました。VSCodeで「atcoder: import」を実行してください。');
+    alert('atcoder-local: ' + contest + ' の ' + tasks.length + ' 問（' + names + '）をコピーしました。VSCodeで「atcoder: import」を実行してください。');
   };
   var fallback = function () {
     var ta = document.createElement('textarea');

@@ -1,4 +1,4 @@
-# atcoder_local
+# atcoder-local
 
 AtCoderの問題をローカルのVSCodeで解くための非公式ツール（paiza-local の AtCoder 版）。
 仕様の詳細は @docs/spec.md と @docs/tool-spec.md を参照。

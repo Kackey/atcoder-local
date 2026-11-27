@@ -1,4 +1,4 @@
-# atcoder_local
+# atcoder-local
 
 AtCoderの問題をブラウザではなくローカルのVSCodeで解くための**非公式**ツールです。
 ブラウザで開いた問題ページからブックマークレットで入出力例を取り込み、ショートカット1つでその問題のテストを実行できます（online-judge-tools 風）。
@@ -18,7 +18,7 @@ AtCoderの問題をブラウザではなくローカルのVSCodeで解くため�
 必要なもの: Python 3.9 以上（`python3 --version` で確認できます）。追加のライブラリやインストールは不要です。
 
 ```sh
-git clone https://github.com/Kackey/atcoder_local.git
+git clone https://github.com/Kackey/atcoder-local.git
 ```
 
 VSCodeでこのフォルダを開けば、タスクから使えます。
@@ -27,11 +27,11 @@ VSCodeでこのフォルダを開けば、タスクから使えます。
 
 1. VSCodeのコマンドパレット（`⌘ + Shift + P`）→「Tasks: Run Task」→「atcoder: bookmarklet」を実行する
 2. ターミナルに表示された `javascript:` から始まる1行をコピーする
-3. ブラウザでブックマークを新規作成し、名前を「atcoder_local」など、URLに手順2の内容を貼り付けて保存する
+3. ブラウザでブックマークを新規作成し、名前を「atcoder-local」など、URLに手順2の内容を貼り付けて保存する
 
 ## 使い方
 
-1. ブラウザでAtCoderの問題ページを開き、ブックマークの「atcoder_local」をクリックする（入出力例がクリップボードにコピーされます）
+1. ブラウザでAtCoderの問題ページを開き、ブックマークの「atcoder-local」をクリックする（入出力例がクリップボードにコピーされます）
    - 1問だけ: 問題ページ（例: `https://atcoder.jp/contests/abc300/tasks/abc300_a`）で実行
    - コンテストの全問題: 印刷用ページ（例: `https://atcoder.jp/contests/abc300/tasks_print`）で実行
 2. VSCodeで「Tasks: Run Task」→「atcoder: import」を実行すると、`problems/` に問題フォルダができます

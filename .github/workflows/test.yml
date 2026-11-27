@@ -8,12 +8,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - run: pip install pytest
-      - run: python -m pytest tool/tests
+      # actions/setup-python は新しい Ubuntu で Python 3.9 を用意できないため、uv で用意する
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Run tests
+        run: $HOME/.local/bin/uv run --python ${{ matrix.python }} --no-project --with pytest -- python -m pytest tool/tests

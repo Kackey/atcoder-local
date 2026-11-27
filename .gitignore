@@ -1,0 +1,14 @@
+# 問題・解答（AtCoderの問題内容を含むため公開しない）
+problems/
+
+# 実ページの保存HTML（ローカル専用）
+tool/tests/fixtures/local/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# OS
+.DS_Store

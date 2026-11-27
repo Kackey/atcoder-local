@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atctool"
+version = "0.1.0"
+license = { text = "MIT" }
+description = "AtCoderの問題をローカルで解くための非公式ツール"
+requires-python = ">=3.9"
+
+[project.scripts]
+atc = "atctool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

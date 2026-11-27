@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "atcoder: test",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "atctool",
+        "test"
+      ],
+      "options": {
+        "cwd": "${fileDirname}",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/tool/src"
+        }
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "atcoder: import",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "atctool",
+        "import",
+        "--dir",
+        "problems"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/tool/src"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "atcoder: bookmarklet",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "-m",
+        "atctool",
+        "bookmarklet"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/tool/src"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

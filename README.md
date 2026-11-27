@@ -2,6 +2,8 @@
 
 [![test](https://github.com/Kackey/atcoder-local/actions/workflows/test.yml/badge.svg)](https://github.com/Kackey/atcoder-local/actions/workflows/test.yml)
 
+日本語 | [English](README.en.md)
+
 AtCoderの問題をブラウザではなくローカルのVSCodeで解くための**非公式**ツールです。
 ブラウザで開いた問題ページからブックマークレットで入出力例を取り込み、ショートカット1つでその問題のテストを実行できます（online-judge-tools 風）。
 [paiza-local](https://github.com/Kackey/paiza-local) の AtCoder 版です。

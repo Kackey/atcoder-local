@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "atcoder: debug",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "atctool",
+      "args": ["debug", "${input:pickTest}"],
+      "cwd": "${fileDirname}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/tool/src"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pickTest",
+      "type": "command",
+      "command": "extension.commandvariable.file.pickFile",
+      "args": {
+        "include": "*.in",
+        "fromFolder": { "fixed": "${fileDirname}/test" },
+        "display": "fileName"
+      }
+    }
+  ]
+}

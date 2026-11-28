@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import importer, runner
+from . import debugger, importer, runner
 
 
 BOOKMARKLET_JS = Path(__file__).resolve().parents[2] / "bookmarklet.js"
@@ -22,17 +22,20 @@ def bookmarklet_url() -> str:
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="atc", description="AtCoderの問題をローカルで解くための非公式ツール")
+    parser = argparse.ArgumentParser(prog="atc", description="An unofficial tool for solving AtCoder problems locally")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_test = sub.add_parser("test", help="カレントディレクトリの問題をテストする")
-    p_test.add_argument("--timeout", type=float, default=None, help="1ケースあたりの制限時間（秒）。省略時は problem.json の実行時間制限")
+    p_test = sub.add_parser("test", help="test the problem in the current directory")
+    p_test.add_argument("--timeout", type=float, default=None, help="time limit per case in seconds (default: time_limit in problem.json)")
 
-    p_imp = sub.add_parser("import", help="ブックマークレットでコピーした問題（1問またはコンテスト全問）を取り込む")
-    p_imp.add_argument("--dir", type=Path, default=Path("."), help="問題フォルダを作る場所（なければ作成）")
-    p_imp.add_argument("--html", type=Path, help="クリップボードの代わりに、ブラウザで保存したHTMLから読み込む")
+    p_imp = sub.add_parser("import", help="import problems copied with the bookmarklet (one problem or a whole contest)")
+    p_imp.add_argument("--dir", type=Path, default=Path("."), help="where to create problem folders (created if missing)")
+    p_imp.add_argument("--html", type=Path, help="read from an HTML file saved in the browser instead of the clipboard")
 
-    sub.add_parser("bookmarklet", help="ブックマークに登録する javascript: のURLを表示する")
+    p_dbg = sub.add_parser("debug", help="run main.py in this process with one test case as stdin (for the debugger)")
+    p_dbg.add_argument("input", type=Path, help="the .in file of the test case (e.g. test/sample-1.in)")
+
+    sub.add_parser("bookmarklet", help="print the javascript: URL to register as a bookmark")
 
     args = parser.parse_args(argv)
 
@@ -42,6 +45,8 @@ def main(argv=None):
         base = (Path.cwd() / args.dir).resolve()
         base.mkdir(parents=True, exist_ok=True)
         return importer.import_tasks(base, args.html)
+    if args.command == "debug":
+        return debugger.run_debug(args.input)
     if args.command == "bookmarklet":
         print(bookmarklet_url())
         return 0

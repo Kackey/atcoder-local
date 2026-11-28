@@ -19,6 +19,7 @@
 対象:
 - ブックマークレットによる入出力例の取り込みとテストケースファイル化（1問・コンテスト全問）
 - 1問題分のテスト実行と結果表示
+- VSCodeのデバッガでのステップ実行（テストケースを選んで標準入力に渡す）
 - VSCodeタスクからの実行
 
 対象外:
@@ -45,13 +46,14 @@ atcoder-local/
 │       ├── problem.json
 │       └── test/sample-N.in, sample-N.out
 ├── templates/main.py    解答の雛形（初期状態は空）
-└── .vscode/tasks.json   VSCodeタスク
+└── .vscode/             VSCodeのタスク（tasks.json）・デバッグ構成（launch.json）・推奨拡張機能（extensions.json）
 ```
 
 ## VSCode連携
 - `atcoder: import` … クリップボードの内容から `problems/` に問題フォルダを作る
 - `atcoder: test` … いま開いているファイルのフォルダ（`${fileDirname}`）でテストを実行する。既定のテストタスク
 - `atcoder: bookmarklet` … ブックマークに登録する `javascript:` のURLを表示する
+- デバッグ構成 `atcoder: debug`（launch.json）… `main.py` を開いた状態で起動すると、`test/` の `.in` をクイックピックで選び、それを標準入力にしてデバッグ実行する。終了後に `.out` と比べて判定を表示する。ファイルの選択には拡張機能 Command Variable（rioj7.command-variable）を使う
 
 ## 公開方針
 - 公開するのはツール、テンプレート、ドキュメント、VSCode設定のみ

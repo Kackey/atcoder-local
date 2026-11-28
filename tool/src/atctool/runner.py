@@ -73,7 +73,7 @@ def print_result(r: Result) -> None:
     print(f"[{_color(r.status)}{r.status}{RESET}] {r.name} ({r.elapsed:.2f}s)")
     if r.status == "WA":
         diff = difflib.unified_diff(
-            normalize(r.expected or ""), normalize(r.actual), "期待値", "実際の出力", lineterm=""
+            normalize(r.expected or ""), normalize(r.actual), "expected", "actual", lineterm=""
         )
         for line in diff:
             print("    " + line)
@@ -81,7 +81,7 @@ def print_result(r: Result) -> None:
         for line in r.stderr.rstrip().splitlines():
             print("    " + line)
     elif r.status == "RUN":
-        print("    （期待値ファイルなし）出力:")
+        print("    (no expected output file) output:")
         for line in r.actual.rstrip().splitlines():
             print("    " + line)
 
@@ -103,11 +103,11 @@ def run_tests(problem_dir: Path, timeout: float | None = None) -> int:
     main_py = problem_dir / "main.py"
     test_dir = problem_dir / "test"
     if not main_py.exists():
-        print(f"main.py が見つかりません: {problem_dir}", file=sys.stderr)
+        print(f"main.py not found: {problem_dir}", file=sys.stderr)
         return 1
     inputs = sorted(test_dir.glob("*.in"))
     if not inputs:
-        print(f"テストケースが見つかりません: {test_dir}", file=sys.stderr)
+        print(f"No test cases found: {test_dir}", file=sys.stderr)
         return 1
 
     results = [run_case(main_py, path, timeout) for path in inputs]

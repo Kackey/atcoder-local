@@ -8,14 +8,13 @@ An **unofficial** tool for solving AtCoder problems in your local VS Code instea
 Import sample cases from a problem page with a bookmarklet, then run the tests for that problem with a single shortcut (inspired by online-judge-tools).
 This is the AtCoder version of [paiza-local](https://github.com/Kackey/paiza-local).
 
-> Note: the tool's messages (bookmarklet alerts and test output) are in Japanese.
-
 ## Features
 
 - Bookmarklet: copies the sample cases and time limit of the open problem page to the clipboard (nothing is sent to any server). On the print page, it copies every problem in the contest at once
 - `import`: creates a problem folder (`main.py` and `test/`) from the clipboard. `main.py` is a copy of `templates/main.py` (empty by default)
 - `test`: runs `main.py` against every case in the folder's `test/` and shows AC / WA / RE / TLE (with a diff on WA). The time limit comes from the problem page
 - Test only the problem you have open, from a VS Code task
+- Step through `main.py` in the VS Code debugger with a test case you pick (the verdict is shown at the end)
 
 ## Setup
 
@@ -61,6 +60,24 @@ problems/
 If you import the same problem again, only the test cases are updated; `main.py` is never overwritten.
 
 To use it from the terminal, run `pip install -e tool` to get the `atc test` / `atc import` / `atc bookmarklet` commands (not needed for the VS Code tasks).
+
+## Debugging
+
+You can step through `main.py` in the VS Code debugger, using one test case of your choice as input.
+
+Required extensions (VS Code recommends them when you open this folder):
+- [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) / [Python Debugger](https://marketplace.visualstudio.com/items?itemName=ms-python.debugpy)
+- [Command Variable](https://marketplace.visualstudio.com/items?itemName=rioj7.command-variable) (shows the list to pick a test case from)
+
+Steps:
+1. Open `main.py` and set breakpoints where you want to stop
+2. In "Run and Debug", choose "atcoder: debug" and press F5
+3. A list of the `.in` files in `test/` appears at the top of the window; pick one
+4. `main.py` runs with that case as standard input and stops at your breakpoints. When it finishes, the verdict against the `.out` file (AC / WA, etc.) is shown in the terminal
+
+- Works whether you read input with `input()`, `sys.stdin`, or `open(0)`
+- No time limit is applied while debugging
+- It can't be started while a file other than `main.py` (such as an `.in` file) is open
 
 ## Appendix (optional)
 

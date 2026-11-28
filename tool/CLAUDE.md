@@ -6,3 +6,4 @@
 - 実ページの保存HTMLは tests/fixtures/local/ に置く（gitignore済み・公開しない）
 - 公開する fixtures は構造だけを再現したダミーHTMLにし、AtCoderの問題文や入出力例を含めない
 - 外部ライブラリは必要最小限にする
+- ユーザーに表示するメッセージ（print、例外のメッセージ、argparse のヘルプ、alert）は英語で書く

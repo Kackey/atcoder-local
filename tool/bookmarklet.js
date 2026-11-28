@@ -42,13 +42,13 @@
     if (samples.length > 0) { tasks.push({ title: title, time_limit: limit, samples: samples }); }
   }
   if (tasks.length === 0) {
-    alert('atcoder-local: 入出力例が見つかりませんでした。問題ページか印刷用ページで実行してください。');
+    alert('atcoder-local: No sample cases found. Run this on a problem page or the print page.');
     return;
   }
   var json = JSON.stringify({ source: 'atcoder-local', url: location.href, contest: contest, tasks: tasks });
   var names = tasks.map(function (t) { return t.title.split(' - ')[0]; }).join(', ');
   var done = function () {
-    alert('atcoder-local: ' + contest + ' の ' + tasks.length + ' 問（' + names + '）をコピーしました。VSCodeで「atcoder: import」を実行してください。');
+    alert('atcoder-local: Copied ' + tasks.length + ' problem(s) from ' + contest + ' (' + names + '). Run "atcoder: import" in VS Code.');
   };
   var fallback = function () {
     var ta = document.createElement('textarea');

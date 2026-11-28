@@ -11,6 +11,7 @@
 | --- | --- | --- |
 | `import [--dir 出力先] [--html ファイル]` | リポジトリ直下（VSCodeタスクは `--dir problems`） | クリップボード（またはHTML）から問題フォルダを作成 |
 | `test [--timeout 秒]` | 問題フォルダ | `test/` 内の全ケースで `main.py` を実行し、結果を表示 |
+| `debug <.inファイル>` | どこでも（VSCodeのデバッガ「atcoder: debug」から起動） | 1つのケースを標準入力にして `main.py` を同じプロセスで実行し、判定を表示 |
 | `bookmarklet` | どこでも | ブックマークに登録する `javascript:` のURLを表示 |
 
 ## ブックマークレット（tool/bookmarklet.js）
@@ -37,3 +38,14 @@
 - 制限時間: `--timeout` → `problem.json` の `time_limit` → 2秒 の順に決める
 - 判定: AC / WA / RE / TLE。WA時は期待値と実際の出力の差分、RE時は標準エラー出力を表示
 - 終了コード: 全ケースACなら 0、それ以外は 1
+
+## debug
+- 用途: VSCodeのデバッガで `main.py` をステップ実行する（launch.json「atcoder: debug」から起動）。ターミナルから直接使ってもよい
+- 対象: 引数の `.in` の2階層上の `main.py`（`<問題フォルダ>/test/sample-N.in` → `<問題フォルダ>/main.py`）。`.in` や `main.py` がなければエラー
+- 標準入力: `sys.stdin` を `.in` に差し替え、`os.dup2` でファイル記述子0も差し替える。`input()`、`sys.stdin`、`sys.stdin.buffer`、`open(0)` のどれで読んでも動く
+- 実行: `runpy.run_path(main.py, run_name="__main__")` で同じプロセス内で実行する（ブレークポイントで止まるようにするため）。カレントディレクトリは問題フォルダ
+- 出力: `sys.stdout`（`sys.stdout.buffer` を含む）を、画面に書きつつ記録するラッパーに差し替え、記録した出力で判定する
+- 判定: `.out` と比較（ルールは `test` と同じ）。`.out` がなければ RUN。`sys.exit()` / `sys.exit(0)` は通常終了、それ以外の終了コードは RE
+- 例外: RE と表示したあと例外を投げ直す（デバッガが例外の起きた行で止まるようにするため）
+- 制限時間: デバッグ中は計らない（TLE判定なし）
+- 終了コード: AC なら 0、それ以外は 1

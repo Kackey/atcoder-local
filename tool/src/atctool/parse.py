@@ -48,10 +48,10 @@ def _make_task(contest: str, title: str, time_limit, blocks) -> Task:
     title = (title.strip().splitlines() or [""])[0]
     m = _TITLE.match(title)
     if not m:
-        raise ValueError(f"問題名を読み取れませんでした: {title!r}")
+        raise ValueError(f"could not read the problem name: {title!r}")
     samples = _pair_samples(blocks)
     if not samples:
-        raise ValueError(f"入出力例が見つかりませんでした: {title}")
+        raise ValueError(f"no sample cases found: {title}")
     limit = float(time_limit) if time_limit else None
     return Task(contest, m.group(1).lower(), m.group(2), limit, samples)
 
@@ -61,18 +61,18 @@ def parse_clipboard(text: str) -> tuple[list[Task], str]:
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
-        raise ValueError("クリップボードの内容がブックマークレットのデータではありません") from None
+        raise ValueError("the clipboard does not contain bookmarklet data") from None
     if not isinstance(data, dict) or data.get("source") != "atcoder-local":
-        raise ValueError("クリップボードの内容がブックマークレットのデータではありません")
+        raise ValueError("the clipboard does not contain bookmarklet data")
     contest = str(data.get("contest") or "")
     if not contest:
-        raise ValueError("コンテスト名が見つかりませんでした")
+        raise ValueError("contest name not found")
     tasks = []
     for t in data.get("tasks", []):
         blocks = [(str(s.get("title", "")), str(s.get("body", ""))) for s in t.get("samples", [])]
         tasks.append(_make_task(contest, str(t.get("title", "")), t.get("time_limit"), blocks))
     if not tasks:
-        raise ValueError("問題が見つかりませんでした")
+        raise ValueError("no problems found")
     return tasks, str(data.get("url", ""))
 
 
@@ -165,7 +165,7 @@ def parse_html(html: str) -> tuple[list[Task], str]:
     p.feed(html)
     m = _CONTEST.search(p.url)
     if not m:
-        raise ValueError("コンテスト名が見つかりませんでした（保存元のURLが読み取れません）")
+        raise ValueError("contest name not found (could not read the original URL of the saved page)")
     tasks = []
     for t in p.tasks:
         blocks = t["ja"] if _pair_samples(t["ja"]) else (t["en"] or t["other"])
@@ -173,5 +173,5 @@ def parse_html(html: str) -> tuple[list[Task], str]:
             continue
         tasks.append(_make_task(m.group(1), t["title"].strip(), t["time_limit"], blocks))
     if not tasks:
-        raise ValueError("問題が見つかりませんでした")
+        raise ValueError("no problems found")
     return tasks, p.url

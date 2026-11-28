@@ -59,8 +59,8 @@ def write_task(task: Task, base: Path, url: str) -> Path:
     }
     (task_dir / "problem.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    action = "テストケースを更新（main.py はそのまま）" if existed else "作成"
-    print(f"{task.contest}/{task.letter} {task.name}: 入出力例 {len(task.samples)} 件、{action}")
+    action = "updated test cases (main.py left as is)" if existed else "created"
+    print(f"{task.contest}/{task.letter} {task.name}: {len(task.samples)} samples, {action}")
     return task_dir
 
 
@@ -74,7 +74,7 @@ def read_clipboard() -> str:
         except (OSError, subprocess.CalledProcessError):
             continue
         return out.stdout.decode("utf-8", errors="replace")
-    raise OSError("クリップボードを読み取れませんでした")
+    raise OSError("could not read the clipboard")
 
 
 def import_tasks(base: Path, html_file: Path | None = None, text: str | None = None) -> int:
@@ -84,9 +84,9 @@ def import_tasks(base: Path, html_file: Path | None = None, text: str | None = N
         else:
             tasks, url = parse_clipboard(text if text is not None else read_clipboard())
     except (ValueError, OSError) as e:
-        print(f"取り込みに失敗しました: {e}", file=sys.stderr)
+        print(f"Import failed: {e}", file=sys.stderr)
         if not html_file:
-            print("ブラウザで問題ページを開き、ブックマークレットを実行してから、もう一度試してください。", file=sys.stderr)
+            print("Open the problem page in your browser, run the bookmarklet, and try again.", file=sys.stderr)
         return 1
     for task in tasks:
         write_task(task, base, url)

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "atctool"
 version = "0.1.0"
 license = { text = "MIT" }
-description = "AtCoderの問題をローカルで解くための非公式ツール"
+description = "An unofficial tool for solving AtCoder problems locally"
 requires-python = ">=3.9"
 
 [project.scripts]

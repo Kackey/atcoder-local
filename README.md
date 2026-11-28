@@ -14,6 +14,7 @@ AtCoderの問題をブラウザではなくローカルのVSCodeで解くため�
 - `import` … クリップボードの内容から問題フォルダ（`main.py` と `test/`）を作成。`main.py` は `templates/main.py`（初期状態は空）のコピー
 - `test` … 問題フォルダの `test/` にある全ケースで `main.py` を実行し、AC / WA / RE / TLE を表示（WA時は差分を表示）。制限時間は問題ページの実行時間制限を使います
 - VSCodeのタスクから、いま開いている問題だけをテスト
+- VSCodeのデバッガで、テストケースを選んでステップ実行（終了後に判定も表示）
 
 ## セットアップ
 
@@ -59,6 +60,24 @@ problems/
 同じ問題をもう一度取り込んだ場合、テストケースだけ更新され、`main.py` は上書きされません。
 
 ターミナルから使いたい場合は、`pip install -e tool` すると `atc test` / `atc import` / `atc bookmarklet` コマンドとしても使えます（VSCodeのタスクには不要です）。
+
+## デバッグする
+
+VSCodeのデバッガで、テストケースを1つ選んで `main.py` をステップ実行できます。
+
+必要な拡張機能（このフォルダをVSCodeで開くと、インストールのおすすめが表示されます）:
+- [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) / [Python Debugger](https://marketplace.visualstudio.com/items?itemName=ms-python.debugpy)
+- [Command Variable](https://marketplace.visualstudio.com/items?itemName=rioj7.command-variable)（テストケースを選ぶリストの表示に使います）
+
+手順:
+1. `main.py` を開き、止めたい行にブレークポイントを置く
+2. 「実行とデバッグ」で「atcoder: debug」を選んで F5 を押す
+3. 画面上部に `test/` の `.in` の一覧が出るので、使うテストケースを選ぶ
+4. 選んだケースを標準入力にして実行され、ブレークポイントで止まります。終了後、ターミナルに `.out` と比べた判定（AC / WA など）が表示されます
+
+- `input()`、`sys.stdin`、`open(0)` のどれで入力を読んでも動きます
+- デバッグ中は制限時間を計りません
+- `main.py` 以外のファイル（`.in` など）を開いた状態では起動できません
 
 ## お好みでのAPPENDIX
 

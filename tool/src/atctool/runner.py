@@ -16,7 +16,7 @@ RESET = "\033[0m"
 
 
 def normalize(text: str) -> list[str]:
-    """各行の末尾空白と末尾の空行を取り除く。"""
+    """Remove trailing whitespace on each line and trailing blank lines."""
     lines = [line.rstrip() for line in text.splitlines()]
     while lines and lines[-1] == "":
         lines.pop()
@@ -87,7 +87,7 @@ def print_result(r: Result) -> None:
 
 
 def resolve_timeout(problem_dir: Path, timeout: float | None) -> float:
-    """制限時間を --timeout → problem.json の time_limit → 既定値 の順に決める。"""
+    """Pick the time limit from --timeout, then time_limit in problem.json, then the default."""
     if timeout is not None:
         return timeout
     meta = problem_dir / "problem.json"

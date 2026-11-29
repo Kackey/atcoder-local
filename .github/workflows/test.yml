@@ -13,7 +13,7 @@ jobs:
         python: ["3.9", "3.12"]
     steps:
       - uses: actions/checkout@v4
-      # actions/setup-python は新しい Ubuntu で Python 3.9 を用意できないため、uv で用意する
+      # actions/setup-python cannot provide Python 3.9 on newer Ubuntu, so install it with uv
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Run tests

@@ -11,7 +11,7 @@ BOOKMARKLET_JS = Path(__file__).resolve().parents[2] / "bookmarklet.js"
 
 
 def bookmarklet_url() -> str:
-    """bookmarklet.js からコメントと改行を取り除き、javascript: のURLにする。"""
+    """Strip comments and newlines from bookmarklet.js and turn it into a javascript: URL."""
     import re
     from urllib.parse import quote
 

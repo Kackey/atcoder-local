@@ -1,4 +1,4 @@
-"""import: 問題ごとにフォルダを作り、入出力例とテンプレートを書き出す。"""
+"""import: create a folder per problem and write out the sample cases and the template."""
 
 from __future__ import annotations
 

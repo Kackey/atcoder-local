@@ -1,7 +1,8 @@
-"""debug コマンド: 選んだテストケースを標準入力にして main.py を同じプロセスで実行する。
+"""debug command: run main.py in this process with the chosen test case as stdin.
 
-VSCodeのデバッガ（launch.json「atcoder: debug」）から使う。別プロセスにしないので、
-main.py に置いたブレークポイントで止まる。実行後は .out と比べて判定を表示する。
+Used from the VS Code debugger ("atcoder: debug" in launch.json). Because it does not
+start a separate process, breakpoints set in main.py are hit. After the run, the output
+is compared with the .out file and the verdict is shown.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from .runner import GREEN, RED, RESET, YELLOW, judge, normalize
 
 
 class _TeeBuffer:
-    """sys.stdout.buffer への書き込みを、画面に流しつつ記録する。"""
+    """Pass writes to sys.stdout.buffer through to the screen while recording them."""
 
     def __init__(self, target, record: io.StringIO, encoding: str):
         self._target = target
@@ -37,7 +38,7 @@ class _TeeBuffer:
 
 
 class _Tee(io.TextIOBase):
-    """sys.stdout の代わり。画面に書きつつ、判定用に出力を記録する。"""
+    """Stand-in for sys.stdout: writes to the screen and records the output for judging."""
 
     def __init__(self, target):
         super().__init__()
@@ -110,7 +111,7 @@ def run_debug(input_path: Path) -> int:
 
     stdin_file = open(input_path, encoding="utf-8")
     saved_fd0 = os.dup(0)
-    os.dup2(stdin_file.fileno(), 0)  # open(0) で読む解答にも .in を渡す
+    os.dup2(stdin_file.fileno(), 0)  # also feed the .in file to solutions that read with open(0)
     tee = _Tee(old_stdout)
     sys.stdin = stdin_file
     sys.stdout = tee
@@ -145,7 +146,7 @@ def run_debug(input_path: Path) -> int:
             status = "RE"
             detail = f"exited with sys.exit({e.code!r})"
     except BaseException as e:
-        # 判定を表示してから投げ直し、デバッガが例外の起きた行で止まるようにする
+        # show the verdict, then re-raise so the debugger stops at the line that raised
         actual = tee.getvalue()
         restore()
         separator(actual)

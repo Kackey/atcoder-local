@@ -1,1 +1,1 @@
-"""AtCoderの問題をローカルで解くための非公式ツール。"""
+"""An unofficial tool for solving AtCoder problems locally."""

@@ -1,7 +1,7 @@
-# 問題・解答（AtCoderの問題内容を含むため公開しない）
+# problems and solutions (not published because they contain AtCoder problem content)
 problems/
 
-# 実ページの保存HTML（ローカル専用）
+# HTML saved from real pages (local only)
 tool/tests/fixtures/local/
 
 # Python

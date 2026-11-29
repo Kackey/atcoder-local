@@ -1,4 +1,4 @@
-"""問題ページの内容（ブックマークレットのJSON、または保存したHTML）から問題名・制限時間・入出力例を取り出す。"""
+"""Read the problem name, time limit and sample cases from a problem page (the bookmarklet's JSON or a saved HTML file)."""
 
 from __future__ import annotations
 
@@ -11,20 +11,21 @@ from html.parser import HTMLParser
 @dataclass
 class Task:
     contest: str
-    letter: str  # 問題記号（小文字）: a, b, ..., ex
+    letter: str  # problem letter (lowercase): a, b, ..., ex
     name: str
     time_limit: float | None = None
     samples: list[tuple[str, str]] = field(default_factory=list)
 
 
 _TITLE = re.compile(r"^\s*([A-Za-z]+[0-9]*)\s+-\s+(.+?)\s*$")
+# The Japanese labels match AtCoder's Japanese page headings; keep them.
 _SAMPLE = re.compile(r"^(入力例|出力例|Sample Input|Sample Output)\s*(\d+)")
 _LIMIT = re.compile(r"(?:実行時間制限|Time Limit)\s*:\s*([\d.]+)\s*sec")
 _CONTEST = re.compile(r"/contests/([^/\"'?#\s]+)")
 
 
 def _normalize_sample(text: str) -> str:
-    """末尾の空行を取り除き、最後に改行を1つだけ付ける。"""
+    """Remove trailing blank lines and end with exactly one newline."""
     lines = text.replace("\r\n", "\n").split("\n")
     while lines and lines[-1].strip() == "":
         lines.pop()
@@ -44,7 +45,7 @@ def _pair_samples(blocks: list[tuple[str, str]]) -> list[tuple[str, str]]:
 
 
 def _make_task(contest: str, title: str, time_limit, blocks) -> Task:
-    # 1問ページの見出しには「解説」リンクなどが続くので、1行目だけを使う
+    # on a single problem page the heading is followed by links such as "Editorial", so use only the first line
     title = (title.strip().splitlines() or [""])[0]
     m = _TITLE.match(title)
     if not m:
@@ -57,7 +58,7 @@ def _make_task(contest: str, title: str, time_limit, blocks) -> Task:
 
 
 def parse_clipboard(text: str) -> tuple[list[Task], str]:
-    """ブックマークレットがコピーしたJSONから読み取る。(問題のリスト, URL) を返す。"""
+    """Read from the JSON copied by the bookmarklet. Returns (list of problems, URL)."""
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
@@ -77,7 +78,7 @@ def parse_clipboard(text: str) -> tuple[list[Task], str]:
 
 
 class _Parser(HTMLParser):
-    """ブラウザで保存したページを、ブックマークレットと同じ規則で読む。"""
+    """Read a page saved in the browser using the same rules as the bookmarklet."""
 
     def __init__(self):
         super().__init__()
@@ -85,7 +86,7 @@ class _Parser(HTMLParser):
         self.url = ""
         self.tasks: list[dict] = []
         self._in_title = False
-        self._h2 = None  # 読み取り中の span.h2 のテキスト
+        self._h2 = None  # text of the span.h2 being read
         self._last_h2 = ""
         self._last_limit = None
         self._span_depth = 0
@@ -160,7 +161,7 @@ class _Parser(HTMLParser):
 
 
 def parse_html(html: str) -> tuple[list[Task], str]:
-    """ブラウザで保存した問題ページ（1問 / 印刷用）のHTMLから読み取る。"""
+    """Read from the HTML of a problem page saved in the browser (single problem / print page)."""
     p = _Parser()
     p.feed(html)
     m = _CONTEST.search(p.url)

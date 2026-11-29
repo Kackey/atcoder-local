@@ -1,6 +1,7 @@
-/* atcoder-local ブックマークレット
- * 開いている問題ページ（1問のページ、または印刷用ページ）から問題名・制限時間・入出力例を抜き出し、
- * JSONでクリップボードにコピーする。サーバーへの送信は一切しない。atctool bookmarklet で javascript: 形式に変換して使う。
+/* atcoder-local bookmarklet
+ * Extracts the problem name, time limit and sample cases from the open problem page
+ * (a single problem page or the print page) and copies them to the clipboard as JSON.
+ * Nothing is sent to any server. Convert it to a javascript: URL with `atc bookmarklet`.
  */
 (function () {
   var m = location.pathname.match(/\/contests\/([^\/]+)/);
@@ -18,6 +19,7 @@
     var heads = root.querySelectorAll('h3');
     for (var i = 0; i < heads.length; i++) {
       var title = headingText(heads[i]);
+      /* The Japanese labels match AtCoder's Japanese page headings; keep them. */
       if (!/^(入力例|出力例|Sample Input|Sample Output)/.test(title)) { continue; }
       var pre = heads[i].parentNode.querySelector('pre');
       if (pre) { list.push({ title: title, body: pre.textContent }); }
@@ -33,6 +35,7 @@
     var limit = null;
     var prev = st.previousElementSibling;
     while (prev && limit === null) {
+      /* "実行時間制限" is the Japanese page's label for "Time Limit"; keep it. */
       var lm = prev.textContent.match(/(実行時間制限|Time Limit)\s*:\s*([\d.]+)\s*sec/);
       if (lm) { limit = parseFloat(lm[2]); }
       prev = prev.previousElementSibling;
